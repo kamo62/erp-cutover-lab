@@ -1,0 +1,90 @@
+{
+  "QueryResponse": {
+    "Payment": [
+      {
+        "Id": "2001",
+        "SyncToken": "0",
+        "TxnDate": "2026-01-31",
+        "CustomerRef": {
+          "value": "101"
+        },
+        "CurrencyRef": {
+          "value": "ZAR"
+        },
+        "TotalAmt": 250,
+        "UnappliedAmt": 0,
+        "Line": [
+          {
+            "Amount": 250,
+            "LinkedTxn": [
+              {
+                "TxnId": "1001",
+                "TxnType": "Invoice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Id": "2002",
+        "SyncToken": "0",
+        "TxnDate": "2026-01-31",
+        "CustomerRef": {
+          "value": "102"
+        },
+        "CurrencyRef": {
+          "value": "ZAR"
+        },
+        "TotalAmt": 250,
+        "UnappliedAmt": 0,
+        "Line": [
+          {
+            "Amount": 250,
+            "LinkedTxn": [
+              {
+                "TxnId": "1002",
+                "TxnType": "Invoice"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Id": "2003",
+        "SyncToken": "0",
+        "TxnDate": "2026-01-31",
+        "CustomerRef": {
+          "value": "101"
+        },
+        "CurrencyRef": {
+          "value": "ZAR"
+        },
+        "TotalAmt": 150,
+        "UnappliedAmt": 0,
+        "Line": [
+          {
+            "Amount": 50,
+            "LinkedTxn": [
+              {
+                "TxnId": "1001",
+                "TxnType": "Invoice"
+              }
+            ]
+          },
+          {
+            "Amount": 100,
+            "LinkedTxn": [
+              {
+                "TxnId": "1003",
+                "TxnType": "Invoice"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "startPosition": 1,
+    "maxResults": 3
+  },
+  "time": "2026-01-31T16:00:00Z"
+}

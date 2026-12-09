@@ -1,0 +1,82 @@
+{
+  "currency": "ZAR",
+  "source": {
+    "billed_minor": 330000,
+    "applied_minor": 65000,
+    "open_minor": 265000,
+    "open_by_invoice_minor": {
+      "1001": 70000,
+      "1002": 75000,
+      "1003": 45000,
+      "1004": 75000
+    },
+    "open_by_customer_minor": {
+      "101": 115000,
+      "102": 75000,
+      "103": 75000
+    }
+  },
+  "cases": {
+    "target-aligned": {
+      "open_minor": 265000,
+      "aggregate_status": "match",
+      "allocation_errors": []
+    },
+    "target-swapped": {
+      "open_minor": 265000,
+      "aggregate_status": "match",
+      "allocation_errors": [
+        {
+          "payment_ref": "2001",
+          "expected": {
+            "customer_id": "T-C01",
+            "invoice_id": "T-I01",
+            "amount_minor": 25000
+          },
+          "actual": {
+            "customer_id": "T-C02",
+            "invoice_id": "T-I02",
+            "amount_minor": 25000
+          }
+        },
+        {
+          "payment_ref": "2002",
+          "expected": {
+            "customer_id": "T-C02",
+            "invoice_id": "T-I02",
+            "amount_minor": 25000
+          },
+          "actual": {
+            "customer_id": "T-C01",
+            "invoice_id": "T-I01",
+            "amount_minor": 25000
+          }
+        }
+      ]
+    },
+    "target-incomplete": {
+      "open_minor": 275000,
+      "aggregate_status": "mismatch",
+      "allocation_errors": [
+        {
+          "payment_ref": "2003",
+          "expected": {
+            "customer_id": "T-C01",
+            "invoice_id": "T-I03",
+            "amount_minor": 10000
+          },
+          "actual": null
+        }
+      ]
+    },
+    "late-payment": {
+      "payment_ref": "2004",
+      "target_customer_id": "T-C03",
+      "target_invoice_id": "T-I04",
+      "applied_minor": 77000,
+      "open_minor": 253000,
+      "target_invoice_open_minor": 63000,
+      "successful_applications_after_replay": 1
+    }
+  }
+}
