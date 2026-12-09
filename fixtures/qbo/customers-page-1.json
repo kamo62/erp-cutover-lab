@@ -1,0 +1,36 @@
+{
+  "QueryResponse": {
+    "Customer": [
+      {
+        "Id": "101",
+        "SyncToken": "0",
+        "DisplayName": "Fixture Customer A",
+        "Active": true,
+        "CurrencyRef": {
+          "value": "ZAR"
+        }
+      },
+      {
+        "Id": "102",
+        "SyncToken": "0",
+        "DisplayName": "Fixture Customer B",
+        "Active": true,
+        "CurrencyRef": {
+          "value": "ZAR"
+        }
+      },
+      {
+        "Id": "103",
+        "SyncToken": "0",
+        "DisplayName": "Fixture Customer C",
+        "Active": true,
+        "CurrencyRef": {
+          "value": "ZAR"
+        }
+      }
+    ],
+    "startPosition": 1,
+    "maxResults": 3
+  },
+  "time": "2026-01-31T16:00:00Z"
+}

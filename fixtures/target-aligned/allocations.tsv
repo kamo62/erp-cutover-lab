@@ -1,0 +1,5 @@
+payment_ref	customer_id	invoice_id	amount_minor
+2001	T-C01	T-I01	25000
+2002	T-C02	T-I02	25000
+2003	T-C01	T-I01	5000
+2003	T-C01	T-I03	10000

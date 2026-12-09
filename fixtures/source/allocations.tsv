@@ -1,0 +1,5 @@
+payment_ref	customer_id	invoice_id	amount_minor
+2001	101	1001	25000
+2002	102	1002	25000
+2003	101	1001	5000
+2003	101	1003	10000

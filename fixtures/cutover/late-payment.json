@@ -1,0 +1,58 @@
+{
+  "CDCResponse": [
+    {
+      "QueryResponse": [
+        {
+          "Invoice": [
+            {
+              "Id": "1004",
+              "SyncToken": "1",
+              "TxnDate": "2026-01-15",
+              "CustomerRef": {
+                "value": "103"
+              },
+              "CurrencyRef": {
+                "value": "ZAR"
+              },
+              "TotalAmt": 750,
+              "Balance": 630
+            }
+          ],
+          "startPosition": 1,
+          "maxResults": 1
+        },
+        {
+          "Payment": [
+            {
+              "Id": "2004",
+              "SyncToken": "0",
+              "TxnDate": "2026-01-31",
+              "CustomerRef": {
+                "value": "103"
+              },
+              "CurrencyRef": {
+                "value": "ZAR"
+              },
+              "TotalAmt": 120,
+              "UnappliedAmt": 0,
+              "Line": [
+                {
+                  "Amount": 120,
+                  "LinkedTxn": [
+                    {
+                      "TxnId": "1004",
+                      "TxnType": "Invoice"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "startPosition": 1,
+          "maxResults": 1
+        }
+      ]
+    }
+  ],
+  "time": "2026-01-31T16:20:00Z"
+}
