@@ -1,18 +1,18 @@
 # Inputs and reference results
 
-All records were created for this project. Currency is ZAR and normalised amounts are positive integer cents. IDs are synthetic and are unique within the applicable source and entity type. Return and credit transactions are outside the starter schema.
+All records were created for this project. Currency is ZAR and normalised amounts are positive integer cents. IDs are synthetic and are unique within the applicable source and entity type. Return and credit transactions are outside the implemented schema.
 
 ## Source payloads
 
 The files under `fixtures/qbo/` represent the subset used from QuickBooks Online Accounting API v3. There are two invoice pages at synthetic positions 1 and 3. Each fixture page holds two invoices. The fixtures preserve the source IDs and contain these fields:
 
-| Entity | Used fields |
+| Entity | Fields in supplied fixture |
 | --- | --- |
 | Customer | `Id`, `DisplayName`, `Active`, `CurrencyRef.value` |
 | Invoice | `Id`, `CustomerRef.value`, `CurrencyRef.value`, `TotalAmt`, `Balance`, `SyncToken` |
 | Payment | `Id`, `CustomerRef.value`, `CurrencyRef.value`, `TotalAmt`, `UnappliedAmt`, `SyncToken`, `Line[].Amount`, `Line[].LinkedTxn[].TxnId`, `Line[].LinkedTxn[].TxnType` |
 
-The referenced source uses `GET /v3/company/{realmId}/query` with separate entity queries and `STARTPOSITION` and `MAXRESULTS`. The example cutoff is 16:00 UTC on 31 January 2026. The late-payment fixture models the `Invoice,Payment` delta returned by `GET /v3/company/{realmId}/cdc` at 16:20 UTC. The fixture covers a single application per payment line and one invoice link per line. The Rust baseline reads the supplied normalised files. The JSON provides the contract for writing the importer in the next build. [Intuit query contract](https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/data-queries.html) · [Intuit payment contract](https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/Payment) · [Intuit CDC contract](https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html)
+The fixtures model `GET /v3/company/{realmId}/query` with separate entity pages and `STARTPOSITION` and `MAXRESULTS`. The workflow validates each entity's page sequence and pins the common 16:00 UTC cutoff on 31 January 2026. The late-payment fixture models the `Invoice,Payment` delta returned by `GET /v3/company/{realmId}/cdc` at 16:20 UTC. The implemented subset covers one invoice link per payment line; split payments use multiple lines. The Python standard-library importer validates those records and compares their normalized rows and invoice balances with the supplied fixtures. Rust then owns snapshot and transaction-level reconciliation. [Intuit query contract](https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/data-queries.html) · [Intuit payment contract](https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/Payment) · [Intuit CDC contract](https://static.developer.intuit.com/output_html/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture.html)
 
 ## Normalised snapshot
 
@@ -20,7 +20,7 @@ Each source or target directory has two UTF-8 tab-separated files. They use a he
 
 - `invoices.tsv` has `invoice_id`, `customer_id`, `currency` and `total_minor`.
 - `allocations.tsv` has `payment_ref`, `customer_id`, `invoice_id` and `amount_minor`. The target preserves the original payment reference. Each pair of payment reference and invoice ID is unique. A payment can be split across separate invoice rows.
-- The customer and invoice map files are reviewed crosswalks for comparing distinct source and target IDs. They are fixtures for the next build.
+- `customer-map.tsv` and `invoice-map.tsv` are reviewed crosswalks for comparing distinct source and target IDs. The JSON evidence exports every reviewed pair, including pairs without exceptions.
 
 ## Hand-worked answers
 
