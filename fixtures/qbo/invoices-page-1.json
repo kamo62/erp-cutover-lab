@@ -1,0 +1,35 @@
+{
+  "QueryResponse": {
+    "Invoice": [
+      {
+        "Id": "1001",
+        "SyncToken": "0",
+        "TxnDate": "2026-01-15",
+        "CustomerRef": {
+          "value": "101"
+        },
+        "CurrencyRef": {
+          "value": "ZAR"
+        },
+        "TotalAmt": 1000,
+        "Balance": 700
+      },
+      {
+        "Id": "1002",
+        "SyncToken": "0",
+        "TxnDate": "2026-01-15",
+        "CustomerRef": {
+          "value": "102"
+        },
+        "CurrencyRef": {
+          "value": "ZAR"
+        },
+        "TotalAmt": 1000,
+        "Balance": 750
+      }
+    ],
+    "startPosition": 1,
+    "maxResults": 2
+  },
+  "time": "2026-01-31T16:00:00Z"
+}

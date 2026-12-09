@@ -1,0 +1,6 @@
+[package]
+name = "erp-cutover-lab"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Offline starter for reconciling receivables during an ERP cutover"

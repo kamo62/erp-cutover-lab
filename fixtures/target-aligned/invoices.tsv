@@ -1,0 +1,5 @@
+invoice_id	customer_id	currency	total_minor
+T-I01	T-C01	ZAR	100000
+T-I02	T-C02	ZAR	100000
+T-I03	T-C01	ZAR	55000
+T-I04	T-C03	ZAR	75000

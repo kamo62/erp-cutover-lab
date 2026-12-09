@@ -1,0 +1,5 @@
+invoice_id	customer_id	currency	total_minor
+1001	101	ZAR	100000
+1002	102	ZAR	100000
+1003	101	ZAR	55000
+1004	103	ZAR	75000
